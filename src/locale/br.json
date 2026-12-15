@@ -1336,6 +1336,8 @@
       "count": "{{count}} lançamentos",
       "empty": "Nenhum lançamento neste item e mês.",
       "openMonth": "Abrir este mês no painel",
+      "openTransactions": "Abrir na lista de transações",
+      "openTransactionsYear": "Ver todas as transações de {{item}} no ano",
       "statusIncome": "Receita",
       "statusPending": "Pendente",
       "statusPaid": "Pago"

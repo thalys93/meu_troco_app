@@ -1332,6 +1332,8 @@
       "count": "{{count}} entries",
       "empty": "No entries for this item and month.",
       "openMonth": "Open this month in the dashboard",
+      "openTransactions": "Open in transactions",
+      "openTransactionsYear": "See all {{item}} transactions for the year",
       "statusIncome": "Income",
       "statusPending": "Pending",
       "statusPaid": "Paid"

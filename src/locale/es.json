@@ -1318,6 +1318,8 @@
       "count": "{{count}} movimientos",
       "empty": "Ningún movimiento en este ítem y mes.",
       "openMonth": "Abrir este mes en el panel",
+      "openTransactions": "Abrir en movimientos",
+      "openTransactionsYear": "Ver todos los movimientos de {{item}} en el año",
       "statusIncome": "Ingreso",
       "statusPending": "Pendiente",
       "statusPaid": "Pagado"

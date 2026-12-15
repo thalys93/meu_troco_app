@@ -11,7 +11,11 @@ import { useUserTransactions } from "@/utils/services/api/transation";
 import { useDashboardStats } from "@/hooks/use-dashboard";
 import { useCategories } from "@/hooks/use-categories";
 import PrivateLayout from "../../layout/PrivateLayout";
-import { useDashboardPreferences } from "../../context/dashboard-preferences";
+import {
+  persistDashboardSelectedMonth,
+  persistTransactionListFilters,
+  useDashboardPreferences,
+} from "../../context/dashboard-preferences";
 import {
   getFinancialMonthKeyForDate,
   normalizeLocalDateString,
@@ -204,9 +208,47 @@ function VisaoAnualPageBody() {
   }, [mode, resolveGroupKey, selection, summary.buckets, transactions]);
 
   const handleOpenMonth = (monthKey: string) => {
+    persistDashboardSelectedMonth(monthKey);
     setSelectedMonth(monthKey);
     setSelection(null);
     navigate("/dashboard");
+  };
+
+  const canOpenTransactions = grouping === "category" || grouping === "type";
+
+  const handleOpenTransactions = (scope: "month" | "year") => {
+    if (!selection || !canOpenTransactions) return;
+
+    const range =
+      scope === "month" && selectedBucket
+        ? {
+            startDate: selectedBucket.startDate,
+            endDate: selectedBucket.endDate,
+          }
+        : getAnnualRange(buckets);
+
+    if (scope === "month" && selectedBucket) {
+      persistDashboardSelectedMonth(selectedBucket.monthKey);
+    }
+
+    persistTransactionListFilters({
+      card: "Todos",
+      categories:
+        grouping === "category"
+          ? [selection.itemKey === "—" ? "" : selection.itemKey]
+          : ["Todos"],
+      types: grouping === "type" ? [selection.itemKey] : ["despesa", "conta"],
+      minValue: "",
+      maxValue: "",
+      startDate: range.startDate,
+      endDate: range.endDate,
+      dateRangeLockedToMonth: scope === "month",
+      tableSortColumn: "date",
+      tableSortOrder: "desc",
+    });
+
+    setSelection(null);
+    navigate("/dashboard/transactions");
   };
 
   return (
@@ -337,6 +379,8 @@ function VisaoAnualPageBody() {
         language={language}
         getCategoryLabel={resolveCategoryLabel}
         onOpenMonth={handleOpenMonth}
+        canOpenTransactions={canOpenTransactions}
+        onOpenTransactions={handleOpenTransactions}
       />
     </div>
   );

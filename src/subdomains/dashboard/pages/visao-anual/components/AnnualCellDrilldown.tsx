@@ -1,4 +1,4 @@
-import { ArrowRight, Receipt } from "lucide-react";
+import { ArrowRight, ListFilter, Receipt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,8 @@ type AnnualCellDrilldownProps = {
   language: string;
   getCategoryLabel: (categoryRef: string) => string;
   onOpenMonth: (monthKey: string) => void;
+  canOpenTransactions: boolean;
+  onOpenTransactions: (scope: "month" | "year") => void;
 };
 
 export default function AnnualCellDrilldown({
@@ -43,6 +45,8 @@ export default function AnnualCellDrilldown({
   language,
   getCategoryLabel,
   onOpenMonth,
+  canOpenTransactions,
+  onOpenTransactions,
 }: AnnualCellDrilldownProps) {
   const { t } = useTranslation();
 
@@ -78,6 +82,17 @@ export default function AnnualCellDrilldown({
               {formatAnnualCurrency(total, language)}
             </span>
           </SheetDescription>
+          {canOpenTransactions && selection && (
+            <button
+              type="button"
+              onClick={() => onOpenTransactions("year")}
+              className="mx-auto w-fit text-left text-xs font-medium text-primary underline-offset-4 hover:underline sm:mx-0"
+            >
+              {t("annualView.drilldown.openTransactionsYear", {
+                item: selection.itemLabel,
+              })}
+            </button>
+          )}
         </SheetHeader>
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
@@ -137,7 +152,17 @@ export default function AnnualCellDrilldown({
           )}
         </div>
 
-        <div className="border-t border-border/50 px-5 py-4">
+        <div className="flex flex-col gap-2 border-t border-border/50 px-5 py-4">
+          {canOpenTransactions && (
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={() => onOpenTransactions("month")}
+            >
+              <ListFilter className="mr-2 h-4 w-4" />
+              {t("annualView.drilldown.openTransactions")}
+            </Button>
+          )}
           <Button
             className="w-full"
             disabled={!bucket}

@@ -448,6 +448,7 @@
   "sidebar.settings": "Settings",
   "sidebar.transactions": "Transactions",
   "sidebar.reports": "Reports",
+  "sidebar.annual": "Year",
   "sidebar.budget": "Budget",
   "recurrence.monthlyTotal": "Your monthly budget",
   "recurrence.add": "Add recurrence",
@@ -501,6 +502,7 @@
   "dashboard.actions.bill": "Bill",
   "dashboard.actions.converter": "Converter",
   "dashboard.actions.reports": "Reports",
+  "dashboard.actions.annual": "Year view",
   "dashboard.actions.cards": "Cards",
   "dashboard.actions.wallets": "Wallets",
   "reports.page.title": "Reports",
@@ -1256,5 +1258,92 @@
       "card": "Card",
       "wallet": "Wallet"
     }
+  },
+  "annualView": {
+    "title": "Year view",
+    "eyebrow": "Financial year {{year}}",
+    "subtitle": "Your whole year on one screen: what came in, what went out and where every real went, month by month.",
+    "yearLabel": "Year",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "currentYear": "Current year",
+    "periodHint": "Custom financial period: {{start}} to {{end}}.",
+    "grouping": {
+      "label": "Group by",
+      "category": "Category",
+      "description": "Description",
+      "type": "Type"
+    },
+    "mode": {
+      "label": "Consider",
+      "realized": "Actual",
+      "forecast": "Projected"
+    },
+    "types": {
+      "receita": "Income",
+      "despesa": "Expense",
+      "conta": "Bill"
+    },
+    "kpis": {
+      "income": "Income",
+      "expense": "Expenses",
+      "bills": "Bills",
+      "spending": "Total spent",
+      "result": "Year result",
+      "average": "Monthly average",
+      "entries": "{{count}} entries",
+      "pendingValue": "Still projected: {{value}}",
+      "forecastHint": "Includes bills and expenses not paid yet.",
+      "resultHint": "Income minus spending for the period.",
+      "peakValue": "Peak in {{month}}",
+      "noSpending": "No spending recorded."
+    },
+    "chart": {
+      "title": "Spending month by month",
+      "subtitle": "Bills and expenses combined in each month.",
+      "totalValue": "{{value}} for the year.",
+      "expense": "Expense",
+      "bill": "Bill",
+      "empty": "No spending this year.",
+      "clickHint": "Click a month to open the dashboard."
+    },
+    "ranking": {
+      "title": "Where the money went",
+      "subtitle": "{{value}} in bills and expenses this year.",
+      "others": "Other items",
+      "empty": "Nothing to rank yet."
+    },
+    "matrix": {
+      "title": "Year matrix",
+      "subtitle": "Every item, month by month. Click a cell to see the entries.",
+      "item": "Item",
+      "total": "Total",
+      "share": "% of year",
+      "totalOfYear": "Year total",
+      "entries": "{{count}} entries",
+      "heatLegend": "darker = higher spending",
+      "scrollHint": "Drag the matrix sideways to see every month.",
+      "empty": "No bills or expenses this year.",
+      "emptyMonth": "Nothing this month."
+    },
+    "drilldown": {
+      "title": "{{item}} · {{month}}",
+      "fallbackTitle": "Item entries",
+      "count": "{{count}} entries",
+      "empty": "No entries for this item and month.",
+      "openMonth": "Open this month in the dashboard",
+      "openTransactions": "Open in transactions",
+      "openTransactionsYear": "See all {{item}} transactions for the year",
+      "statusIncome": "Income",
+      "statusPending": "Pending",
+      "statusPaid": "Paid"
+    },
+    "empty": {
+      "title": "No data for {{year}} yet",
+      "description": "Add income, expenses and bills to see the whole year here: totals, charts and the month-by-month matrix."
+    },
+    "open": "Open year view",
+    "openReports": "Open monthly report",
+    "unknownCategory": "Unavailable category"
   }
 }

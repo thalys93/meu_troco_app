@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { PlusCircle, MinusCircle, Receipt, BarChart3 } from 'lucide-react';
+import { PlusCircle, MinusCircle, Receipt, BarChart3, CalendarRange } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -49,6 +49,14 @@ const QuickActions = () => {
             href: '/dashboard/relatorios',
             color: 'text-purple-500',
             bg: 'bg-purple-500/10',
+            disabled: false,
+        },
+        {
+            icon: CalendarRange,
+            label: t('dashboard.actions.annual'),
+            href: '/dashboard/visao-anual',
+            color: 'text-sky-500',
+            bg: 'bg-sky-500/10',
             disabled: false,
         },
     ], [isReadOnly, t]);

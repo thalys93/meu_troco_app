@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Home, Receipt, User, LogOut, Coins, BarChart3, Settings, CreditCard } from 'lucide-react';
+import { Home, Receipt, User, LogOut, Coins, BarChart3, Settings, CreditCard, CalendarRange } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarMenu } from './ui/sidebar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
@@ -24,6 +24,7 @@ const AppSidebar = () => {
     { name: t('sidebar.bills'), href: '/dashboard/contas', icon: Receipt },
     { name: t('sidebar.wallets'), href: '/dashboard/wallets', icon: CreditCard },
     { name: t('sidebar.reports'), href: '/dashboard/relatorios', icon: BarChart3 },
+    { name: t('sidebar.annual'), href: '/dashboard/visao-anual', icon: CalendarRange },
     { name: t('sidebar.settings'), href: '/dashboard/settings', icon: Settings },
   ];
 

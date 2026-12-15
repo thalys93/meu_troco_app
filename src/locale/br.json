@@ -131,6 +131,7 @@
   "sidebar.roadmapCatalog": "Catálogo",
   "sidebar.transactions": "Transações",
   "sidebar.reports": "Relatórios",
+  "sidebar.annual": "Ano",
   "sidebar.budget": "Orçamento",
   "recurrence.monthlyTotal": "Seu orçamento mensal",
   "recurrence.add": "Adicionar recorrência",
@@ -378,6 +379,7 @@
   "dashboard.actions.bill": "Conta",
   "dashboard.actions.converter": "Conversor",
   "dashboard.actions.reports": "Relatórios",
+  "dashboard.actions.annual": "Visão anual",
   "dashboard.actions.cards": "Cartões",
   "dashboard.actions.wallets": "Carteiras",
   "reports.page.title": "Relatórios",
@@ -1260,5 +1262,92 @@
       "card": "Cartão",
       "wallet": "Carteira"
     }
+  },
+  "annualView": {
+    "title": "Visão anual",
+    "eyebrow": "Ano financeiro {{year}}",
+    "subtitle": "Todo o seu ano em uma tela: quanto entrou, quanto saiu e para onde foi cada real, mês a mês.",
+    "yearLabel": "Ano",
+    "previousYear": "Ano anterior",
+    "nextYear": "Próximo ano",
+    "currentYear": "Ano atual",
+    "periodHint": "Período financeiro personalizado: {{start}} a {{end}}.",
+    "grouping": {
+      "label": "Agrupar por",
+      "category": "Categoria",
+      "description": "Descrição",
+      "type": "Tipo"
+    },
+    "mode": {
+      "label": "Considerar",
+      "realized": "Realizado",
+      "forecast": "Previsto"
+    },
+    "types": {
+      "receita": "Receita",
+      "despesa": "Despesa",
+      "conta": "Conta"
+    },
+    "kpis": {
+      "income": "Receitas",
+      "expense": "Despesas",
+      "bills": "Contas",
+      "spending": "Total gasto",
+      "result": "Resultado do ano",
+      "average": "Média mensal",
+      "entries": "{{count}} lançamentos",
+      "pendingValue": "Ainda previsto: {{value}}",
+      "forecastHint": "Inclui contas e gastos ainda não pagos.",
+      "resultHint": "Receitas menos gastos do período.",
+      "peakValue": "Pico em {{month}}",
+      "noSpending": "Sem gastos registrados."
+    },
+    "chart": {
+      "title": "Gastos mês a mês",
+      "subtitle": "Contas e despesas somadas em cada mês.",
+      "totalValue": "{{value}} no ano.",
+      "expense": "Despesa",
+      "bill": "Conta",
+      "empty": "Sem gastos neste ano.",
+      "clickHint": "Clique em um mês para abrir o painel."
+    },
+    "ranking": {
+      "title": "Onde o dinheiro foi",
+      "subtitle": "{{value}} em contas e despesas no ano.",
+      "others": "Outros itens",
+      "empty": "Sem dados para ranquear."
+    },
+    "matrix": {
+      "title": "Matriz anual",
+      "subtitle": "Cada item, mês a mês. Clique em uma célula para ver os lançamentos.",
+      "item": "Item",
+      "total": "Total",
+      "share": "% do ano",
+      "totalOfYear": "Total do ano",
+      "entries": "{{count}} lançamentos",
+      "heatLegend": "mais escuro = maior gasto",
+      "scrollHint": "Arraste a matriz para o lado para ver todos os meses.",
+      "empty": "Sem lançamentos de contas ou despesas neste ano.",
+      "emptyMonth": "Nada neste mês."
+    },
+    "drilldown": {
+      "title": "{{item}} · {{month}}",
+      "fallbackTitle": "Lançamentos do item",
+      "count": "{{count}} lançamentos",
+      "empty": "Nenhum lançamento neste item e mês.",
+      "openMonth": "Abrir este mês no painel",
+      "openTransactions": "Abrir na lista de transações",
+      "openTransactionsYear": "Ver todas as transações de {{item}} no ano",
+      "statusIncome": "Receita",
+      "statusPending": "Pendente",
+      "statusPaid": "Pago"
+    },
+    "empty": {
+      "title": "Ainda não há dados em {{year}}",
+      "description": "Lance receitas, despesas e contas para ver o ano inteiro aqui: totais, gráficos e a matriz mês a mês."
+    },
+    "open": "Ver visão anual",
+    "openReports": "Ver relatório mensal",
+    "unknownCategory": "Categoria indisponível"
   }
 }

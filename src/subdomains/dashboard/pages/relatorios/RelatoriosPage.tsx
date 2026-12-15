@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { CalendarRange } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import PrivateLayout from "../../layout/PrivateLayout";
 import { useUserTransactions } from "@/utils/services/api/transation";
 import { useDashboardStats } from "@/hooks/use-dashboard";
@@ -168,13 +171,26 @@ function RelatoriosPageBody() {
         layoutMode === "notion" && "max-w-screen-xl"
       )}
     >
-      <div className="print:hidden space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          {t("reports.page.title")}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {t("reports.page.subtitle")}
-        </p>
+      <div className="print:hidden flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {t("reports.page.title")}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {t("reports.page.subtitle")}
+          </p>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          className="w-fit rounded-full"
+          asChild
+        >
+          <Link to="/dashboard/visao-anual">
+            <CalendarRange className="mr-2 h-4 w-4" />
+            {t("annualView.open")}
+          </Link>
+        </Button>
       </div>
 
       <ReportFilters

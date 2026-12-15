@@ -1,7 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 import React, { useRef, useEffect, useState, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Receipt, BarChart3, Settings, CreditCard } from 'lucide-react';
+import { Home, Receipt, BarChart3, Settings, CreditCard, CalendarRange } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
 import { Bank } from '@phosphor-icons/react';
@@ -29,12 +28,13 @@ const MobileNav = () => {
       { name: t('sidebar.bills'), href: '/dashboard/contas', icon: Receipt },
       { name: t('sidebar.wallets'), href: '/dashboard/wallets', icon: CreditCard },
       { name: t('sidebar.reports'), href: '/dashboard/relatorios', icon: BarChart3 },
+      { name: t('sidebar.annual'), href: '/dashboard/visao-anual', icon: CalendarRange },
       { name: t('sidebar.settings'), href: '/dashboard/settings', icon: Settings },
     ];
 
     if (isNotionDesktop) {
       return items.filter((item) =>
-        ['/dashboard', '/dashboard/wallets', '/dashboard/relatorios', '/dashboard/settings'].includes(item.href)
+        ['/dashboard', '/dashboard/wallets', '/dashboard/relatorios', '/dashboard/visao-anual', '/dashboard/settings'].includes(item.href)
       );
     }
 

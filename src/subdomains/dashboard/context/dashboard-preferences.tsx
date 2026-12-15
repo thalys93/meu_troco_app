@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React from "react";
 import useUserStore from "@/store/UserStore";
 import {
@@ -135,6 +136,38 @@ type DashboardPreferencesContextValue = {
 const LAYOUT_STORAGE_KEY = "dashboard-layout-mode";
 const MONTH_STORAGE_KEY = "dashboard-selected-month";
 const FINANCIAL_PERIOD_STORAGE_KEY = "dashboard-financial-period";
+
+/**
+ * Persiste o mês antes de navegar para uma página que remonta o provider.
+ * Sem isso, a próxima tela pode ler o mês anterior do storage.
+ */
+export const persistDashboardSelectedMonth = (monthKey: string) => {
+  if (typeof window === "undefined") return monthKey;
+  try {
+    window.localStorage.setItem(MONTH_STORAGE_KEY, monthKey);
+  } catch {
+    /* ignore quota / private mode */
+  }
+  return monthKey;
+};
+
+/**
+ * Grava filtros da lista antes de navegar. O provider da próxima página
+ * inicializa o estado a partir do storage, então os filtros já chegam aplicados.
+ */
+export const persistTransactionListFilters = (
+  patch: Partial<TransactionListFiltersPreference>
+): TransactionListFiltersPreference => {
+  const next = { ...parseStoredTransactionListFilters(), ...patch };
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      /* ignore quota / private mode */
+    }
+  }
+  return next;
+};
 
 function parseStoredFinancialPeriod(): FinancialPeriodPreference {
   if (typeof window === "undefined") {
